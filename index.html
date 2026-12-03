@@ -273,6 +273,15 @@ dialog#ntd{max-width:92vw;width:460px}
 a.xr{border:1px solid var(--bd);border-radius:999px;padding:2px 11px;text-decoration:none;color:var(--g)}
 #thtop{z-index:5;border-radius:999px;border:2px solid var(--au);background:#fff;color:#1a4731;font-size:1.05rem;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:34px;min-height:34px}
 html[data-theme=dark] #thtop{background:#1d2c24;color:#fff}
+.hj{margin:10px 0}.hj>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.hj input{width:92px}.hjo{font-weight:800;font-size:1.05rem;line-height:1.9;min-height:2em;color:var(--g)}
+dialog#hjd,dialog#dqd{max-width:94vw;width:520px}
+.dql{max-height:50vh;overflow:auto;border:1px solid var(--bd);border-radius:12px}.dqr{display:flex;flex-wrap:wrap;gap:4px 10px;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:.9rem;align-items:center}.dqr i{font-style:normal;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:99px;color:#fff;background:#888}.dqe i{background:#b3362b}.dqw i{background:#b9770e}.dqi i{background:#2e6da4}.dqr a{font-weight:700}.dqr span{color:var(--mu);flex-basis:100%}
+#prrep{display:none}
+@media print{body.prrep>*:not(#prrep){display:none!important}body.prrep #prrep{display:block!important;font-family:inherit;color:#000;direction:rtl}
+@page{margin:16mm 14mm 18mm;@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font-size:9pt;color:#555}}
+.prh{display:flex;gap:14px;align-items:center;border-bottom:3px solid #c9993a;padding-bottom:10px;margin-bottom:14px}.prh img{width:70px;height:70px}.prh h1{font-size:18pt;margin:0;color:#1a4731}.prh h2{font-size:13pt;margin:4px 0}.prh p{margin:0;font-size:10pt;color:#444}
+#prrep h3{font-size:13pt;color:#1a4731;border-bottom:1px solid #ccc;padding-bottom:3px;margin:16px 0 6px;break-after:avoid}.pri{columns:1;font-size:10.5pt;line-height:1.7}.pri em{color:#666;font-style:normal}.prb{break-after:page}
+.prt{break-inside:avoid;margin:0 0 9px;padding-bottom:7px;border-bottom:1px dotted #bbb}.prt b{font-size:11.5pt}.prt p{margin:3px 0;font-size:11pt;line-height:1.7}.prt small{color:#555;font-size:9pt}.prn{font-size:9pt;color:#555;margin-top:18px}}
 /* ===== أيقونات وألوان الأقسام ===== */
 .si{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;color:var(--sc,var(--g));font-style:normal;line-height:0}
 .si svg{display:block}
@@ -438,7 +447,7 @@ html[data-theme=dark] [data-tone=ok]:not(button){background:#14301f}
 html[data-theme=dark] .pnote{background:#3a3010;border-color:#8a6d1a;color:#f3e3b0}
 html[data-theme=dark] .obp i{background:#445}html[data-theme=dark] .obp i.on{background:#8fd6ab}
 </style><script id="enh-js">(function(){
-var VERSION='3.5.1',VDATE='2026-12-03',PAGE=60,BASE_TITLE=document.title;
+var VERSION='3.6.0',VDATE='2026-12-03',PAGE=60,BASE_TITLE=document.title;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function fb(s){try{var t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();var ok=document.execCommand('copy');t.remove();return ok}catch(e){return false}}
 function copyText(s){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s).then(function(){return true},function(){return fb(s)});return Promise.resolve(fb(s))}
@@ -628,6 +637,7 @@ var KB=[
 {k:['رقم','المرسوم','صفر','10-01','مقلوب','بحث برقم','رقم خاطئ','رقم قريب'],t:'البحث برقم النص',a:'اكتب الرقم كما تعرفه (مثل 10-01): يجد المرجع النص ولو كُتب 10-1 أو 10-7 أو بترتيب معكوس 01-10 أو بسنة كاملة 2010-1، ويقبل الأرقام الهندية. وإن لم يوجد رقم مطابق تماما عرض نصوصا بأرقام قريبة (فرق خانة واحدة) مع تنبيه.'},
 {k:['داكن','الوضع الليلي','ليلي','مظلم','قراءة','خط كبير','dark','راحه العين'],t:'الوضع الداكن ووضع القراءة',a:'من «المزيد» اختر «🌙 الوضع الداكن» للقراءة الليلية (يتبع إعداد هاتفك تلقائيا حتى تغيّره بنفسك). وفعّل «📖 وضع القراءة المريح» لخط أكبر وأسطر أوسع وعرض أضيق، ويمكن الجمع بينه وبين زر Aa لتكبير الخط.'},
 {k:['ملاحظه','ملاحظات','ملاحظتي','احالات','مشار اليها','جوله','مفضله تغيرت','تنبيه المفضله'],t:'ملاحظاتي والنصوص المشار إليها',a:'زر «📝 ملاحظة» في كل بطاقة يحفظ ملاحظة خاصة بك تظهر تحت النص وتدخل في النسخة الاحتياطية. وتحت النصوص المعدِّلة يظهر «↪ نصوص مشار إليها» برابط ينقلك إلى المرسوم أو القانون المذكور. وإذا تغيّرت حالة نص في مفضلتك (تعديل أو إلغاء) ينبّهك المرجع بشريط يعرض ما تغيّر.'},
+{k:['سحب','ايماءه','محول التاريخ','هجري','ميلادي','تاريخ','جوده البيانات','فحص','pdf','تقرير مجموعه','عدله'],t:'التاريخ الهجري والـPDF وفحص البيانات',a:'• اسحب البطاقة أفقيا على الهاتف لإضافتها إلى المفضلة أو إزالتها. • «🗓 محوّل التاريخ» في «المزيد» يحوّل بين الهجري والميلادي (الحساب فلكي وقد يختلف يوما عن الرسمي). • «🖨 PDF رسمي» في «مجموعاتي» يطبع تقريرا بشعار الديوان وفهرس وترقيم صفحات ثم احفظه PDF من نافذة الطباعة. • تحت كل نص معدَّل سطر «↩ عدّله» يقودك إلى النصوص المعدِّلة. • «🔍 فحص جودة البيانات» يكشف أرقاما بصيغ غير معتادة وإحالات لنصوص غير مُدرجة.'},
 {k:['تثبيت','تطبيق','pwa','دون اتصال','بدون انترنت','اوفلاين','شاشه رئيسيه','offline','install'],t:'تثبيت التطبيق والعمل دون اتصال',a:'يمكن تثبيت المرجع كتطبيق: على أندرويد والحاسوب (Chrome/Edge) اضغط «📲 تثبيت التطبيق» من قائمة «المزيد». على الآيفون افتحه في Safari ثم المشاركة ثم «إضافة إلى الشاشة الرئيسية». بعد أول فتح بإنترنت تُحفظ كل النصوص على الجهاز فيعمل دون اتصال، وتحتاج روابط الجريدة الرسمية وحدها إلى إنترنت.'},
 {k:['مفضله','نجمه','اهم','حفظ نص','قائمتي'],t:'المفضلة',a:'اضغط النجمة ☆ على أي نص لإضافته إلى المفضلة، ثم زر «★ المفضلة» لعرضها وحدها.',go:['fav=1','عرض المفضلة']},
 {k:['جدول','اعمده','ترتيب','فرز','تصدير'],t:'عرض الجدول',a:'زر «▦ جدول» يعرض النتائج في جدول؛ اضغط على رأس أي عمود لترتيبه تصاعديًا أو تنازليًا.',go:['v=t&all=1','افتح الجدول']},
@@ -1494,6 +1504,66 @@ var pend=[],busy=0;
 function sched(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;var L=pend;pend=[];var seen=new Set();L.forEach(function(n){if(!n.isConnected||seen.has(n))return;seen.add(n);try{var dd=n.closest&&n.closest('dialog');if(dd){if(dd.open)runDlg(dd);return}if(n.matches&&n.matches(SEL))decorate(n);run(n);badges(n);if(n.id=='hm'||(n.closest&&n.closest('#hm'))){stats()}heads();reveal(n)}catch(e){}})})}
 new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var ad=rs[i].addedNodes;for(var j=0;j<ad.length;j++){var n=ad[j];if(n.nodeType==3){var p=n.parentElement;if(p&&(p.tagName=='BUTTON'||p.tagName=='A'))pend.push(p);continue}if(n.nodeType!=1)continue;if(n.classList.contains('ic')||n.classList.contains('rip')||n.tagName=='svg'||n.tagName=='I')continue;pend.push(n)}}if(pend.length)sched()}).observe(document.body,{childList:true,subtree:true});
 document.documentElement.classList.add('ui-on');all();
+})();
+</script><script id="more2-js">(function(){
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t){var x=document.createElement('div');x.className='pwat';x.textContent=t;document.body.appendChild(x);setTimeout(function(){x.remove()},2200)}
+function dlg(id,html){var d=document.getElementById(id);if(!d){d=document.createElement('dialog');d.id=id;document.body.appendChild(d)}d.innerHTML=html;var x=d.querySelector('[data-x]');if(x)x.onclick=function(){d.close()};if(!d.open)d.showModal();return d}
+/* ===== 2) نصوص عدّلت هذا النص ===== */
+var _c=window.card;
+window.card=function(x,k){var h=_c(x,k);try{var rv=D.filter(function(r){return r.amends==x.id});
+ if(rv.length){var s='<div class="xrs"><b>↩ عدّله:</b> '+rv.map(function(r){return'<a class="xr" href="#id='+r.id+'" title="الانتقال إلى النص المعدِّل">'+esc((r.kind||'')+(r.num?' رقم '+r.num:''))+(r.year?' ('+r.year+')':'')+'</a>'}).join(' ')+'</div>';
+  h=/<\/article>\s*$/.test(h)?h.replace(/<\/article>\s*$/,s+'</article>'):h}}catch(e){}return h};
+/* ===== 1) إيماءة السحب: مفضلة ===== */
+var sx=0,sy=0,st=0,sa=null;
+document.addEventListener('touchstart',function(e){var t=e.touches[0];sa=null;if(e.touches.length>1)return;var a=e.target.closest&&e.target.closest('article.c');if(!a||e.target.closest('input,textarea,select,dialog,table,details[open]'))return;if(t.clientX<28||t.clientX>innerWidth-28)return;sa=a;sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+document.addEventListener('touchend',function(e){if(!sa)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy,a=sa;sa=null;
+ if(Math.abs(dx)>95&&Math.abs(dy)<38&&Date.now()-st<700){var b=a.querySelector('.fv');if(b){var was=/★|on/.test(b.className+b.textContent);b.click();toast(was?'أُزيل من المفضلة':'أُضيف إلى المفضلة ⭐');if(navigator.vibrate)try{navigator.vibrate(18)}catch(x){}}}},{passive:true});
+/* ===== 5) محوّل التاريخ ===== */
+var GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','غشت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],HM=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الثانية','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+var HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+function toH(d){var p={};HF.formatToParts(d).forEach(function(x){p[x.type]=+x.value});return[p.day,p.month,p.year]}
+function toG(hd,hm,hy){var est=new Date(Math.round(hy*0.970229+621.5746),0,1);var s=new Date(est.getTime()-400*864e5);for(var i=0;i<800;i++){var d=new Date(s.getTime()+i*864e5),h=toH(d);if(h[2]==hy&&h[1]==hm&&h[0]==hd)return d}return null}
+function conv(){var d=dlg('hjd','<h3>🗓 محوّل التاريخ الهجري/الميلادي</h3><p class="m">اكتب أحد التاريخين فيظهر الآخر بصيغة النصوص الرسمية.</p><div class="hj"><b>ميلادي ← هجري</b><div><input id="hj_gd" type="number" min="1" max="31" placeholder="اليوم"><select id="hj_gm">'+GM.map(function(m,i){return'<option value="'+(i+1)+'">'+m+'</option>'}).join('')+'</select><input id="hj_gy" type="number" placeholder="السنة" min="1900" max="2100"></div></div><div class="hj"><b>هجري ← ميلادي</b><div><input id="hj_hd" type="number" min="1" max="30" placeholder="اليوم"><select id="hj_hm">'+HM.map(function(m,i){return'<option value="'+(i+1)+'">'+m+'</option>'}).join('')+'</select><input id="hj_hy" type="number" placeholder="السنة" min="1300" max="1500"></div></div><p id="hj_o" class="hjo" aria-live="polite"></p><p class="m" style="font-size:.82rem">تنبيه: الحساب فلكي (أم القرى) وقد يختلف عن التاريخ الرسمي المعلن بيوم واحد، فاعتمد ما في الجريدة الرسمية.</p><div class="dact"><button data-x>إغلاق</button></div>');
+ var now=new Date();$('#hj_gd').value=now.getDate();$('#hj_gm').value=now.getMonth()+1;$('#hj_gy').value=now.getFullYear();
+ var o=$('#hj_o');function g2h(){var dd=+$('#hj_gd').value,mm=+$('#hj_gm').value,yy=+$('#hj_gy').value;if(!dd||!yy)return;var dt=new Date(yy,mm-1,dd);if(dt.getMonth()!=mm-1){o.textContent='تاريخ غير صحيح';return}var h=toH(dt);o.textContent='الموافق: '+h[0]+' '+HM[h[1]-1]+' عام '+h[2]+'  ←  '+dd+' '+GM[mm-1]+' سنة '+yy}
+ function h2g(){var dd=+$('#hj_hd').value,mm=+$('#hj_hm').value,yy=+$('#hj_hy').value;if(!dd||!yy)return;var g=toG(dd,mm,yy);o.textContent=g?'المؤرخ في '+dd+' '+HM[mm-1]+' عام '+yy+' الموافق '+g.getDate()+' '+GM[g.getMonth()]+' سنة '+g.getFullYear():'تاريخ هجري غير صحيح'}
+ ['hj_gd','hj_gm','hj_gy'].forEach(function(i){$('#'+i).oninput=g2h;$('#'+i).onchange=g2h});['hj_hd','hj_hm','hj_hy'].forEach(function(i){$('#'+i).oninput=h2g;$('#'+i).onchange=h2g});g2h()}
+/* ===== 4) تقرير PDF رسمي لمجموعة أو لنتائج البحث ===== */
+function pr(ids,title){var rs=ids.map(function(i){return byId[i]}).filter(Boolean).sort(function(a,b){return String(a.sec||'').localeCompare(String(b.sec||''),'ar')||(a.year||0)-(b.year||0)});if(!rs.length){alert('لا نصوص للطباعة');return}
+ var ttl=function(r){return(r.desig||((r.kind||'')+(r.num?' رقم '+r.num:'')))};
+ var h='<div class="prh"><img src="icon-192.png" alt=""><div><h1>المرجع القانوني لقطاع الشباب والرياضة</h1><h2>'+esc(title)+'</h2><p>تاريخ الإعداد: '+new Date().toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'})+' — عدد النصوص: '+rs.length+'</p></div></div>';
+ h+='<h3>الفهرس</h3><ol class="pri">'+rs.map(function(r,i){return'<li>'+esc(ttl(r))+' <em>'+(r.year||'')+'</em></li>'}).join('')+'</ol><div class="prb"></div>';
+ var cur='';rs.forEach(function(r,i){if(r.sec!=cur){cur=r.sec;h+='<h3 class="prs">'+esc(cur)+'</h3>'}
+  var st=window.REF_STATUS?window.REF_STATUS(r):'';var oj=r.oj?'الجريدة الرسمية العدد '+r.oj+(r.ojy?' لسنة '+r.ojy:'')+(r.pg?'، ص '+r.pg:''):'';
+  h+='<div class="prt"><b>'+(i+1)+'. '+esc(ttl(r))+'</b><p>'+esc(r.subj||'')+'</p><small>'+esc((oj?oj+' — ':'')+'الحالة المسجّلة: '+st)+'</small></div>'});
+ h+='<p class="prn">ملاحظة: مستخرج من فهرس مرجعي لعناوين النصوص وليس نصوصها الكاملة؛ يُرجى مراجعة الجريدة الرسمية قبل الاعتماد.</p>';
+ var box=document.getElementById('prrep');if(!box){box=document.createElement('div');box.id='prrep';document.body.appendChild(box)}box.innerHTML=h;document.body.classList.add('prrep');
+ var done=function(){document.body.classList.remove('prrep');removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(function(){window.print()},250)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-prc]');if(b){var n=b.dataset.prc;var d=$('#cm');if(d&&d.open)d.close();pr((UD.col||{})[n]||[],'مجموعة: '+n)}});
+/* ===== 6) فحص جودة البيانات ===== */
+var XR=/(قانون|أمر|مرسوم(?: تنفيذي| رئاسي| تشريعي)?|قرار(?: وزاري مشترك| وزاري)?)(?:\s+(?:رقم|عدد))\s+(\d{1,4}\s*-\s*\d{1,4})/g;
+function nk(s){var m=/(\d{1,4})\s*-\s*(\d{1,4})/.exec(s||'');return m?(+m[1])+'-'+(+m[2]):''}
+function audit(){var out=[],by={},idx={};D.forEach(function(x){by[x.id]=x;var k=nk(x.num);if(k)(idx[k]=idx[k]||[]).push(x)});
+ D.forEach(function(x){var n=x.num==null?'':String(x.num);
+  if(n&&/^\d{2}-\d$/.test(n))out.push(['w',x,'رقم بخانة واحدة بعد الشرطة','هل الصواب «'+n.replace('-','-0')+'»؟ (غالبية أرقام الفهرس بخانتين)']);
+  else if(n&&!/^\d{2}-\d{2,3}$/.test(n))out.push(['w',x,'صيغة رقم غير معتادة',n]);
+  var m=/^(\d{2})-/.exec(n);if(m&&x.year&&+m[1]!=x.year%100)out.push(['w',x,'سنة الرقم لا تطابق سنة النص','الرقم '+n+' والسنة '+x.year]);
+  if(!x.year)out.push(['e',x,'سنة ناقصة','']);
+  if(x.amends!=null&&!by[x.amends])out.push(['e',x,'يعدّل نصا غير موجود','المعرّف '+x.amends]);
+  if(x.parent!=null&&!by[x.parent])out.push(['e',x,'نص أصلي غير موجود','المعرّف '+x.parent]);
+  var seen={};String(x.subj||'').replace(XR,function(mm,kind,num){var k=nk(num);if(!(idx[k]||[]).length&&!seen[k]){seen[k]=1;out.push(['i',x,'إحالة إلى نص غير مُدرج في المرجع',mm])}return mm})});
+ return out}
+function quality(){var a=audit(),c={e:0,w:0,i:0};a.forEach(function(r){c[r[0]]++});var L={e:'خطأ',w:'تنبيه',i:'معلومة'};
+ var d=dlg('dqd','<h3>🔍 فحص جودة البيانات</h3><p class="m">يفحص أرقام النصوص وسنواتها وإحالاتها. <b>'+c.e+'</b> أخطاء · <b>'+c.w+'</b> تنبيهات · <b>'+c.i+'</b> معلومات (إحالات لنصوص غير مُدرجة قد تكون طبيعية).</p><div class="dql">'+(a.length?a.slice(0,400).map(function(r){return'<div class="dqr dq'+r[0]+'"><i>'+L[r[0]]+'</i><a href="#id='+r[1].id+'" data-dqx>'+esc(r[1].desig||((r[1].kind||'')+' '+(r[1].num||'')))+'</a><span>'+esc(r[2])+(r[3]?' — '+esc(r[3]):'')+'</span></div>'}).join('')+(a.length>400?'<p class="m">يوجد '+(a.length-400)+' إضافية، نزّل التقرير لرؤيتها.</p>':''):'<p>لا ملاحظات 👌</p>')+'</div><div class="dact"><button id="dq_c">⬇ تنزيل التقرير (CSV)</button><button data-x>إغلاق</button></div>');
+ d.querySelectorAll('[data-dqx]').forEach(function(l){l.onclick=function(){d.close()}});
+ $('#dq_c').onclick=function(){var q=function(s){return'"'+String(s==null?'':s).replace(/"/g,'""')+'"'};var t='﻿النوع,المعرف,النص,المشكلة,التفاصيل\n'+a.map(function(r){return[L[r[0]],r[1].id,r[1].desig||'',r[2],r[3]].map(q).join(',')}).join('\n');var u=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='تقرير_جودة_البيانات.csv';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(u);l.remove()},500)}}
+/* ===== أزرار القائمة والمجموعات ===== */
+function init(){var mp=$('#mn .mp');if(mp){[['hjb','🗓 محوّل التاريخ',conv],['dqb','🔍 فحص جودة البيانات',quality]].forEach(function(z){if($('#'+z[0]))return;var b=document.createElement('button');b.id=z[0];b.textContent=z[1];b.onclick=function(){var m=$('#mn');if(m)m.open=false;z[2]()};mp.appendChild(b)})}}
+new MutationObserver(function(){var d=$('#cm');if(d&&d.open)d.querySelectorAll('[data-cs]').forEach(function(b){if(b.parentNode.querySelector('[data-prc]'))return;var nm=b.closest('.cr').querySelector('b').textContent;var m=document.createElement('button');m.dataset.prc=nm;m.textContent='🖨 PDF رسمي';b.parentNode.insertBefore(m,b.nextSibling)});var cb=$('#cobar');if(cb&&!cb.hidden&&!cb.querySelector('[data-prc]')&&S.col){var m=document.createElement('button');m.dataset.prc=S.col;m.textContent='🖨 PDF';cb.appendChild(m)}}).observe(document.body,{childList:true,subtree:true});
+setTimeout(init,400);
+window.REF_TOOLS={pr:pr,audit:audit,toH:toH,toG:toG};
 })();
 </script><script id="notes-js">(function(){
 var $=function(s){return document.querySelector(s)};
